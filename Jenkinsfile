@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
+        PATH = "C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
@@ -16,6 +16,7 @@ pipeline {
         stage('2. application build') {
             steps {
                 echo 'Verifying Python syntax...'
+
                 bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" -m py_compile app.py'
             }
         }
@@ -25,6 +26,7 @@ pipeline {
                 echo 'Building Docker image...'
 
                 bat '''
+                    where docker
                     docker --version
                     docker build -t localhost:5000/student-demo-app:%BUILD_NUMBER% -t localhost:5000/student-demo-app:latest .
                 '''
@@ -40,6 +42,16 @@ pipeline {
                     docker push localhost:5000/student-demo-app:latest
                 '''
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline execution failed!'
         }
     }
 }
