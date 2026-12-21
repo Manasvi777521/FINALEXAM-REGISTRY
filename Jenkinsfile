@@ -10,9 +10,10 @@ pipeline{
         checkout scm
       }
     }
-    stage('2. application build'){
-      steps{
-        echo "Verifyiong python syntax.."
+    
+    stage('2. application build') {
+      steps {
+        echo 'Verifying Python syntax...'
         bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" -m py_compile app.py'
       }
     }
